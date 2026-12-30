@@ -1,7 +1,7 @@
 {
   "name": "rstack",
   "displayName": "rstack",
-  "version": "0.4.1",
+  "version": "0.4.2",
   "description": "Nine small skills that take work from idea to live: lead, shape, build, review, architect, make-prove, debug, land and retro.",
   "author": { "name": "Rakshit Arora" },
   "homepage": "https://github.com/rakshit087/rstack",

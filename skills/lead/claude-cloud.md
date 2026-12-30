@@ -1,6 +1,6 @@
 # Cloud workers in Claude Code
 
-Use these when the person asks for the cloud, or when work must go on while this computer is off. Splitting, briefs, review and reports stay the same. Starting, waiting and answering differ, because a cloud worker cannot message you and is not in `claude agents`. It talks to you through its branch.
+Use these only when the person has asked for the cloud. If work must go on while this computer is off, suggest it and wait for a yes. Splitting, briefs, review and reports stay the same. Starting, waiting and answering differ, because a cloud worker cannot message you and is not in `claude agents`. It talks to you through its branch.
 
 **Before the first one:** the repository must be on GitHub and connected to the person's Claude account, with the starting branch pushed. If something is missing, ask the person. Do not create a repository or push without their yes.
 
