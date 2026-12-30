@@ -109,7 +109,7 @@ Eight of the nine skills give every agent the same instructions. Where one asks 
 | Has subagents, such as Codex and Cursor | One subagent per task, each in its own git worktree |
 | Has no subagents, such as Pi | It prepares a worktree and a brief for each task, and you start each one in a new chat |
 
-What has been tried so far: rstack was made and used in Claude Code. Codex, Gemini CLI, OpenCode and Pi all find the nine skills after the install above, but full tasks have not been run in them yet. Cursor has not been tried. If something does not work in your agent, please [open an issue](https://github.com/rakshit087/rstack/issues).
+What has been tried so far: rstack was made and used in Claude Code. Gemini CLI, OpenCode and Pi find all nine skills after the install above. Codex offers the five that can start by themselves, and the four by-hand ones have not been tried there. Full tasks have not been run in any of these four yet. Cursor has not been tried. If something does not work in your agent, please [open an issue](https://github.com/rakshit087/rstack/issues).
 
 ## Make it yours
 
