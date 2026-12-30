@@ -121,14 +121,14 @@ Fork this repo, change the text and install from your fork with `npx skills add 
 
 ## Good to know
 
-- In Claude Code, `lead` needs a version with background sessions. Its cloud workers also need the `expect` command, a repo on GitHub and that repo connected to your Claude account.
+- In Claude Code, `lead` needs a version with background sessions. Its cloud workers also need the `expect` command, and a repo on GitHub connected to your Claude account. For another host, such as GitLab, it asks before it uploads a copy.
 - A few skills mention optional tools, such as CodeGraph or Playwright. They are used only if you have them.
 
 ## What it runs and sends
 
-rstack is instructions in Markdown, plus two short shell scripts. It has no hooks, no servers and no tracking, and it never asks for a password or key. Your agent does the work with its own tools, under the permissions you give it. These skills reach further than the files in front of you:
+rstack is instructions in Markdown, plus three short shell scripts. It has no hooks, no servers and no tracking, and it never asks for a password or key. Your agent does the work with its own tools, under the permissions you give it. These skills reach further than the files in front of you:
 
-- **`lead`** starts other agent sessions, which use your plan or credits. In Claude Code it can also start cloud sessions, but only when you ask for them. Those send the task to your own Claude account, work on the repo on GitHub and push only their own `lead/...` branches. The two scripts in `skills/lead/scripts/` start a cloud session and wait for its branch.
+- **`lead`** starts other agent sessions, which use your plan or credits. In Claude Code it can also start cloud sessions, but only when you ask for them. Those send the task to your own Claude account, work on the repo on GitHub and push only their own `lead/...` branches. For a repo on another host, a copy of one branch is uploaded instead. The scripts in `skills/lead/scripts/` start a cloud session, open a pane for the questions only you can answer, and wait for its branch.
 - **`land`** merges the work you name and deploys it to staging, then removes the branches it no longer needs. It is told never to change production and never to force-push.
 - **`build`, `debug`, `review` and `make-prove`** run your project's own commands, such as its tests and its app.
 - **`retro`** reads your recent chats and merged work for one project, and is told never to copy secrets or personal data out of them.
