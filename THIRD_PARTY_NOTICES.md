@@ -9,6 +9,12 @@ Some skills in this folder adapt ideas from:
 The `architect` skill is adapted from `improve-codebase-architecture` and `codebase-design` in
 Matt Pocock's skills (https://github.com/mattpocock/skills), MIT, Copyright (c) 2026 Matt Pocock.
 
+The icon is the 🛠 graphic from Twemoji (https://github.com/jdecked/twemoji), Copyright Twitter, Inc and
+other contributors, licensed under CC-BY 4.0 (https://creativecommons.org/licenses/by/4.0/). Its colours
+were changed and a background was added.
+
+The MIT License below covers the adapted skills:
+
 Copyright (c) 2026 Lauren Tan  
 Copyright (c) 2026 Matt Pocock  
 Copyright (c) 2025 Jesse Vincent
