@@ -1,0 +1,3 @@
+# Codex: start this skill by hand only
+policy:
+  allow_implicit_invocation: false

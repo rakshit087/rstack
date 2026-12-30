@@ -1,10 +1,10 @@
 # rstack
 
-Nine small skills for [Claude Code](https://code.claude.com/docs) that take work from an idea to live software.
+Nine small skills that take work from an idea to live software, for any coding agent that reads [Agent Skills](https://agentskills.io): Claude Code, Codex, Cursor, Gemini CLI, OpenCode, Pi and others.
 
 rstack focuses on two things:
 
-- **Simplicity.** Each skill is one short Markdown file you can read in a few minutes. The skills push Claude the same way: a one-page brief, the smallest change that fully works, and proof in the running app.
+- **Simplicity.** Each skill is plain Markdown you can read in a few minutes. The skills push your agent the same way: a one-page brief, the smallest change that fully works, and proof in the running app.
 - **Customizability.** There is no build step and nothing to configure. To change how a skill behaves, edit its text. To drop one, delete its folder.
 
 See all nine build a real app in under two minutes:
@@ -20,20 +20,32 @@ https://github.com/user-attachments/assets/fe7b0f07-6afd-487f-b05c-fff430bb72b6
 | `review` | Reviews a change and answers PASS or NEEDS FIXES. It never edits. | By itself or by hand |
 | `debug` | Finds and fixes the cause of a bug, starting from evidence. | By itself or by hand |
 | `land` | Merges reviewed work, proves it on staging and cleans up. It never touches production. | By itself or by hand |
-| `lead` | Splits a request between background workers, on your computer or in the cloud, has each result reviewed and reports back. | By hand |
+| `lead` | Splits a request between several workers, has each result reviewed and reports back. | By hand |
 | `architect` | Finds where a codebase's structure causes bugs and slow changes, and shows fixes as before and after pictures. | By hand |
-| `make-prove` | Writes a `prove-<product>` skill for your repo, so Claude can start the app and use it like a person would. | By hand |
+| `make-prove` | Writes a `prove-<product>` skill for your repo, so your agent can start the app and use it like a person would. | By hand |
 | `retro` | Turns repeated mistakes into automatic checks, and removes rules that no longer help. | By hand |
 
-"By itself" means Claude can pick the skill when your request fits. To start any of them by hand, type its name after `/rstack:`.
+"By itself" means the agent can pick the skill when your request fits. A few agents ignore the "by hand" setting and may offer those skills too.
 
 ## Install
 
-You need [Claude Code](https://code.claude.com/docs). Pick one way, not both.
+### Any agent
 
-### As a plugin
+This uses the open source [skills installer](https://github.com/vercel-labs/skills), which needs Node.js 22.20 or newer. It asks which skills and which agents you want.
 
-Best if you want to use the skills as they are.
+```bash
+npx skills add rakshit087/rstack -g
+```
+
+Leave out `-g` to install into the current project only. To update later:
+
+```bash
+npx skills update -g
+```
+
+### Claude Code plugin
+
+In Claude Code you can install rstack as a plugin instead. Pick one way, not both.
 
 ```bash
 claude plugin marketplace add rakshit087/rstack
@@ -53,65 +65,76 @@ claude plugin marketplace update rstack
 claude plugin update rstack@rstack
 ```
 
-### As a folder you can edit
+### By hand
 
-Best if you want to make the skills your own. Fork this repo first if you want to keep your changes on GitHub, and use your fork's address below.
-
-```bash
-git clone https://github.com/rakshit087/rstack.git ~/.claude/skills/rstack
-```
-
-Claude Code loads the folder when a session starts. To update later, run `git pull` in it.
-
-### Check that it worked
-
-```bash
-claude plugin list
-```
-
-`rstack` should be in the list and enabled. If Claude Code was already open, start a new session.
+Copy the folders inside `skills/` to where your agent looks for skills. That is `~/.agents/skills/` for most agents and `~/.claude/skills/` for Claude Code. Start a new session afterwards.
 
 ## Use it
 
-A typical feature:
+Start a skill with your agent's shortcut:
+
+| Agent | Shortcut |
+| - | - |
+| Claude Code | `/shape`, or `/rstack:shape` for the plugin |
+| Codex | `$shape` |
+| Cursor | `/shape` |
+| OpenCode | `@shape` |
+| Pi | `/skill:shape` |
+| Gemini CLI and others | Ask in plain words: "use the shape skill" |
+
+A typical feature, written the Claude Code and Cursor way:
 
 ```text
-/rstack:shape I want customers to be able to pause their subscription
-/rstack:build the first slice from the brief
-/rstack:review
-/rstack:land
+/shape I want customers to be able to pause their subscription
+/build the first slice from the brief
+/review
+/land
 ```
 
 For several tasks at once:
 
 ```text
-/rstack:lead add CSV export, fix the date picker and speed up the search page
+/lead add CSV export, fix the date picker and speed up the search page
 ```
 
-Run `/rstack:make-prove` once in each product's repo. `build`, `review`, `debug` and `land` use the skill it writes to check the running app.
+Run `make-prove` once in each product's repo. `build`, `review`, `debug` and `land` use the skill it writes to check the running app.
+
+## What differs between agents
+
+Eight of the nine skills give every agent the same instructions. Where one asks for a second opinion from a subagent and your agent has none, it uses a new chat or does the step itself. `lead` depends on what your agent can do:
+
+| Your agent | How `lead` runs the workers |
+| - | - |
+| Claude Code | Background sessions you can open and talk to, on your computer or in the cloud |
+| Has subagents, such as Codex and Cursor | One subagent per task, each in its own git worktree |
+| Has no subagents, such as Pi | It prepares a worktree and a brief for each task, and you start each one in a new chat |
+
+What has been tried so far: rstack was made and used in Claude Code. Codex, Gemini CLI, OpenCode and Pi all find the nine skills after the install above, but full tasks have not been run in them yet. Cursor has not been tried. If something does not work in your agent, please [open an issue](https://github.com/rakshit087/rstack/issues).
 
 ## Make it yours
 
-These steps are for the folder install. Start a new session after a change.
+Fork this repo, change the text and install from your fork with `npx skills add <you>/rstack -g`. You can also edit the installed files directly, but an update can overwrite those edits. Start a new session after a change.
 
 - **Change a rule.** Edit `skills/<name>/SKILL.md`. For example, `build` splits work past about 400 changed lines and `lead` runs at most four workers at once. Both are plain sentences you can change.
 - **Remove a skill.** Delete its folder in `skills/`. Some skills name each other, such as `build` handing over to `review`, so search for the name and edit those lines too.
-- **Add a skill.** Create `skills/<name>/SKILL.md` with a `name` and a `description` at the top. The [skills documentation](https://code.claude.com/docs/en/skills) covers the format.
+- **Add a skill.** Create `skills/<name>/SKILL.md` with a `name` and a `description` at the top. The [Agent Skills specification](https://agentskills.io/specification) covers the format.
 
 ## Good to know
 
-- `lead` needs a Claude Code version with background sessions. Its cloud workers also need the `expect` command, a repo on GitHub and that repo connected to your Claude account.
+- In Claude Code, `lead` needs a version with background sessions. Its cloud workers also need the `expect` command, a repo on GitHub and that repo connected to your Claude account.
 - A few skills mention optional tools, such as CodeGraph or Playwright. They are used only if you have them.
 
 ## Uninstall
 
-For the plugin:
+```bash
+npx skills remove rakshit087/rstack -g
+```
+
+For the Claude Code plugin:
 
 ```bash
 claude plugin uninstall rstack@rstack
 ```
-
-For the folder, delete `~/.claude/skills/rstack`. Save any edits you want to keep first.
 
 ## Credits and licence
 

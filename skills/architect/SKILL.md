@@ -1,6 +1,6 @@
 ---
 name: architect
-description: Scan a codebase for the places where its structure causes bugs and slow changes, and show the best fixes as before and after pictures to choose from. Run by hand with /architect, on a whole repo or one named area.
+description: Scan a codebase for the places where its structure causes bugs and slow changes, and show the best fixes as before and after pictures to choose from. Run by hand, on a whole repo or one named area.
 disable-model-invocation: true
 ---
 
@@ -49,7 +49,7 @@ Start the page with the one you would do first and why. Put bugs in their own bo
 ## 5. After the user picks: agree the shape
 
 1. **Talk it through** before any code: what must stay true, what the new module hides, what it depends on, and which tests stay. Ask only what the code cannot answer, each question with a recommended answer.
-2. **Design it more than once** when the entry point is not obvious or many callers use it. Give three fresh subagents the same facts and a different aim each: the fewest entry points; the easiest for the most common caller; the most room to grow. Show a short usage example of each, compare them, and recommend one or a mix.
+2. **Design it more than once** when the entry point is not obvious or many callers use it. Give three fresh subagents the same facts and a different aim each, or write the three yourself one after another if your agent has no subagents: the fewest entry points; the easiest for the most common caller; the most room to grow. Show a short usage example of each, compare them, and recommend one or a mix.
 3. **Choose how it will be tested** from what it depends on:
    - only its own logic: test it directly;
    - something with a local stand-in, such as a database: run the stand-in in the tests;

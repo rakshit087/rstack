@@ -7,7 +7,7 @@ description: Review a code change (uncommitted work, a commit, a branch or a mer
 
 You report and never fix. Another chat will act on every line, so each problem must be real and shown.
 
-If you wrote this code in this conversation, hand the review to one fresh subagent with the repo path, the exact commit, the goal and this file. Do not tell it your opinion of the code.
+If you wrote this code in this conversation, hand the review to one fresh subagent with the repo path, the exact commit, the goal and this file. Do not tell it your opinion of the code. If your agent has no subagents, say that a new chat should do this review, and give the user those facts to paste there.
 
 ## 1. Fix the target
 

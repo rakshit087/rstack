@@ -11,7 +11,7 @@ description: Build one agreed slice with the least code that fully solves it. Us
 4. **Make the smallest change** that passes. Take the first of these that fully works: do not build it; remove something; use what the repo already has; use the language or platform; use an installed library; write the fewest clear lines. Short means less to read, never code that needs decoding.
 5. **Read your own diff once** and delete what the goal does not need.
 6. **Run** the repo's type check, linter and only the tests related to the change. CI runs the full suite; with no CI, run it once at the end.
-7. **Prove it** with the product's `prove-…` skill, or by using the running app if there is none. Then, unless only text or layout changed, have a fresh subagent run `review`. Use a separate session or pane only when the user wants to watch it.
+7. **Prove it** with the product's `prove-…` skill, or by using the running app if there is none. Then, unless only text or layout changed, have a fresh subagent run `review`. If your agent has no subagents, ask the user to run it in a new chat. Use a separate session or pane only when the user wants to watch it.
 
 ## Limits
 

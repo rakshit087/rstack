@@ -1,6 +1,6 @@
 ---
 name: retro
-description: Turn repeated mistakes and repeated requests into automatic checks, and remove rules and code that no longer earn their place. Run by hand with /retro, about once a week.
+description: Turn repeated mistakes and repeated requests into automatic checks, and remove rules and code that no longer earn their place. Run by hand, about once a week.
 disable-model-invocation: true
 ---
 
@@ -12,7 +12,7 @@ disable-model-invocation: true
    1. delete the thing that causes it;
    2. a check that runs by itself: a type, a linter or boundary rule, a test, a CI job, a hook;
    3. a script or a line in an existing skill;
-   4. a line in CLAUDE.md, only if nothing above can do it.
+   4. a line in the agent's rules file (`AGENTS.md` or `CLAUDE.md`), only if nothing above can do it.
 4. **Remove something too.** Name a rule, skill, test, page or file that no longer helps. Skills not used for a month are candidates.
 5. **Tidy one place.** Find the module that changed most and was fixed most, and propose one small change that makes it simpler. Propose only.
 6. **Show the list and wait for a yes** before changing anything. Never copy secrets or personal data out of a chat.

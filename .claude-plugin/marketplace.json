@@ -1,6 +1,6 @@
 {
   "name": "rstack",
   "owner": { "name": "Rakshit Arora" },
-  "description": "Nine small, editable skills for Claude Code.",
+  "description": "Nine small, editable skills for any coding agent.",
   "plugins": [{ "name": "rstack", "source": "./" }]
 }

@@ -1,12 +1,12 @@
 ---
 name: make-prove
-description: Create or repair the prove skill for one product, so Claude can start the real app and use it like a person would before saying a change is done. Run by hand with /make-prove inside the product's repo.
+description: Create or repair the prove skill for one product, so a coding agent can start the real app and use it like a person would before saying a change is done. Run by hand inside the product's repo.
 disable-model-invocation: true
 ---
 
 # Make a prove skill
 
-The result is `.claude/skills/prove-<product>/SKILL.md` in the product's repo, under 80 lines, that has passed one real run. If one exists, repair it instead of writing a second.
+The result is `prove-<product>/SKILL.md`, under 80 lines, that has passed one real run. It goes in the product repo's skills folder: the one it already has, or else `.claude/skills/` for Claude Code and `.agents/skills/` for most other agents. If one exists, repair it instead of writing a second.
 
 ## 1. Find out, from the repo
 
@@ -41,7 +41,7 @@ If a journey can be a script the repo already has a place for, write the script 
 
 ## 5. Test the skill
 
-1. Give the skill to a fresh agent with no other help. It must start the app and finish the first journey.
+1. Give the skill to a fresh subagent, or a new chat if there are none, with no other help. It must start the app and finish the first journey.
 2. In a temporary copy, break that journey on purpose. The skill must report a failure. If it still passes, it checks too little.
 3. Stop everything you started and remove the test data you made.
 
