@@ -9,7 +9,7 @@ rstack focuses on two things:
 
 See all nine build a real app in under two minutes:
 
-https://github.com/user-attachments/assets/fe7b0f07-6afd-487f-b05c-fff430bb72b6
+https://github.com/user-attachments/assets/60d3a800-fe1c-4f9a-a730-577247273f96
 
 ## The skills
 
